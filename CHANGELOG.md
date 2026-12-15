@@ -1,5 +1,11 @@
 # BEVPredFormer Changelog
 
+- **v2.1.0** (12-2026)
+  - Checkpoints published on the Hugging Face Hub (safetensors), one repo per model, in the BEVPredFormer collection linked to the paper.
+  - Added `bevpredformer.hub.BEVPredFormerModel` (`PyTorchModelHubMixin`): `from_pretrained` builds the
+    network from the `config.json` of the Hub repo, without Hydra.
+  - `ckpt.path` accepts `hf://<repo_id>[@<revision>]` and local `.safetensors` files.
+  - Added `scripts/export_to_hub.py` to export, verify and upload the checkpoints.
 - **v2.0.0** (09-2026)
   - Upgrade to PyTorch 2.8 + CUDA 12.9, Lightning 2.5 and torchmetrics 1.8 (codebase synced with TGRIP).
   - Environment managed with uv (`pyproject.toml` + `uv.lock`); Docker image based on CUDA 12.9 / Ubuntu 24.04.
