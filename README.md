@@ -17,11 +17,12 @@
 <p align="center">
     📝 <a href="https://www.mdpi.com/1424-8220/26/22/7206">Sensors Journal</a> ·
     📔 <a href="https://arxiv.org/abs/2604.02930">arXiv</a> ·
-    🏋️‍♂️ <a href="https://github.com/miguelag99/BEVPredFormer/releases/tag/v2.0.0">Weights</a> 
+    🏋️‍♂️ <a href="https://github.com/miguelag99/BEVPredFormer/releases/tag/v2.0.0">Weights</a> ·
+    🤗 <a href="https://huggingface.co/collections/miguelag99/bevpredformer-6b216bd579e53339c260a9a4">Hugging Face</a>
 </p>
 
 <div align=center>
-    <img src="https://img.shields.io/badge/Changelog-v2.0.0-2ea44f?style=for-the-badge" alt="CHANGELOG">
+    <img src="https://img.shields.io/badge/Changelog-v2.1.0-2ea44f?style=for-the-badge" alt="CHANGELOG">
     <img src="https://img.shields.io/badge/PyTorch-2.8.0-EE4C2C.svg?style=for-the-badge&logo=pytorch" alt="pytorch">
     <img src="https://img.shields.io/badge/Lightning-2.5.4-purple?style=for-the-badge&logo=lightning" alt="Lightning">
 </div>
@@ -147,24 +148,49 @@ It is recommended to use some of the pretrained models available:
 
 ## 3. Checkpoints
 
+The checkpoints are available on the [Hugging Face Hub](https://huggingface.co/collections/miguelag99/bevpredformer-6b216bd579e53339c260a9a4) (safetensors) and as [GitHub release assets](https://github.com/miguelag99/BEVPredFormer/releases/tag/v2.0.0) (Lightning `.ckpt`, downloaded by `download_weights.sh`).
+
 ### 3.1 Segmentation Checkpoints
 
 We provide several checkpoints for BEV semantic segmentation. The model uses three frame as input and predicts the semantic segmentation map for the current frame. These checkpoints are used later to train the prediction models.
 
-| Checkpoint Name | Description | Download Link |
-|-----------------|-------------|--------------|
-| BEVPredformer_Backbone_effvitL2_03.ckpt  | Long range with img resolution of 224x480 | [Download](https://github.com/miguelag99/BEVPredFormer/releases/download/v2.0.0/BEVPredformer_Backbone_effvitL2_03.ckpt) |
-| BEVPredformer_Backbone_effvitL2_05.ckpt | Long range with img resolution of 448x800  | [Download](https://github.com/miguelag99/BEVPredFormer/releases/download/v2.0.0/BEVPredformer_Backbone_effvitL2_05.ckpt) |
-| BEVPredformer_Backbone_effvitL2_1.ckpt  | Long range with img resolution of 640x1600 | [Download](https://github.com/miguelag99/BEVPredFormer/releases/download/v2.0.0/BEVPredformer_Backbone_effvitL2_1.ckpt)  |
-| BEVPredformer_Backbone_effvitL2_05_short_range.ckpt  | Short range with img resolution of 448x800 | [Download](https://github.com/miguelag99/BEVPredFormer/releases/download/v2.0.0/BEVPredformer_Backbone_effvitL2_05_short_range.ckpt) |
+| Description | Hugging Face | GitHub release |
+|-------------|--------------|----------------|
+| Long range, img resolution of 224x480 | [miguelag99/BEVPredFormer-Backbone-scale03](https://huggingface.co/miguelag99/BEVPredFormer-Backbone-scale03) | [BEVPredformer_Backbone_effvitL2_03.ckpt](https://github.com/miguelag99/BEVPredFormer/releases/download/v2.0.0/BEVPredformer_Backbone_effvitL2_03.ckpt) |
+| Long range, img resolution of 448x800 | [miguelag99/BEVPredFormer-Backbone-scale05](https://huggingface.co/miguelag99/BEVPredFormer-Backbone-scale05) | [BEVPredformer_Backbone_effvitL2_05.ckpt](https://github.com/miguelag99/BEVPredFormer/releases/download/v2.0.0/BEVPredformer_Backbone_effvitL2_05.ckpt) |
+| Long range, img resolution of 640x1600 | [miguelag99/BEVPredFormer-Backbone-scale1](https://huggingface.co/miguelag99/BEVPredFormer-Backbone-scale1) | [BEVPredformer_Backbone_effvitL2_1.ckpt](https://github.com/miguelag99/BEVPredFormer/releases/download/v2.0.0/BEVPredformer_Backbone_effvitL2_1.ckpt) |
+| Short range, img resolution of 448x800 | [miguelag99/BEVPredFormer-Backbone-scale05-short](https://huggingface.co/miguelag99/BEVPredFormer-Backbone-scale05-short) | [BEVPredformer_Backbone_effvitL2_05_short_range.ckpt](https://github.com/miguelag99/BEVPredFormer/releases/download/v2.0.0/BEVPredformer_Backbone_effvitL2_05_short_range.ckpt) |
 
 ### 3.2 Prediction Checkpoints
 
-| Checkpoint Name | Download Link |
-|-----------------|---------------|
-| effvit_SpUnet_2TripletTST_256_ps4_scale05.ckpt | [Download](https://github.com/miguelag99/BEVPredFormer/releases/download/v2.0.0/effvit_SpUnet_2TripletTST_256_ps4_scale05.ckpt) |
-| effvit_SpUnet_2TripletTST_256_ps4_scale03.ckpt | [Download](https://github.com/miguelag99/BEVPredFormer/releases/download/v2.0.0/effvit_SpUnet_2TripletTST_256_ps4_scale03.ckpt) |
-| effvit_SpUnet_2TripletTST_256_ps4_scale05_short_range.ckpt | [Download](https://github.com/miguelag99/BEVPredFormer/releases/download/v2.0.0/effvit_SpUnet_2TripletTST_256_ps4_scale05_short_range.ckpt) |
+| Description | Hugging Face | GitHub release |
+|-------------|--------------|----------------|
+| Long range, img resolution of 448x800 | [miguelag99/BEVPredFormer-scale05](https://huggingface.co/miguelag99/BEVPredFormer-scale05) | [effvit_SpUnet_2TripletTST_256_ps4_scale05.ckpt](https://github.com/miguelag99/BEVPredFormer/releases/download/v2.0.0/effvit_SpUnet_2TripletTST_256_ps4_scale05.ckpt) |
+| Long range, img resolution of 224x480 | [miguelag99/BEVPredFormer-scale03](https://huggingface.co/miguelag99/BEVPredFormer-scale03) | [effvit_SpUnet_2TripletTST_256_ps4_scale03.ckpt](https://github.com/miguelag99/BEVPredFormer/releases/download/v2.0.0/effvit_SpUnet_2TripletTST_256_ps4_scale03.ckpt) |
+| Short range, img resolution of 448x800 | [miguelag99/BEVPredFormer-scale05-short](https://huggingface.co/miguelag99/BEVPredFormer-scale05-short) | [effvit_SpUnet_2TripletTST_256_ps4_scale05_short_range.ckpt](https://github.com/miguelag99/BEVPredFormer/releases/download/v2.0.0/effvit_SpUnet_2TripletTST_256_ps4_scale05_short_range.ckpt) |
+
+### 3.3 Loading from Hugging Face
+
+Any task accepts a Hub checkpoint with `ckpt.path=hf://<repo_id>[@<revision>]`; the weights are downloaded and cached automatically. Use the same overrides as for the `.ckpt` files:
+
+```bash
+uv run python bevpredformer/val.py ckpt.path=hf://miguelag99/BEVPredFormer-scale05
+uv run python bevpredformer/val.py experiment=short_range ckpt.path=hf://miguelag99/BEVPredFormer-scale05-short
+uv run python bevpredformer/val.py data/augs@data.img_params=scale_0_3 ckpt.path=hf://miguelag99/BEVPredFormer-scale03
+```
+
+The stage-1 backbones initialize the prediction training the same way, e.g. `bevpredformer/train.py ckpt.path=hf://miguelag99/BEVPredFormer-Backbone-scale05` with `ckpt.model.load`/`ckpt.model.freeze` set to the keys listed in [Validation](#24-validation). Resuming a training run (`ckpt.resume=True`) still needs a local `.ckpt`.
+
+The network can also be built and loaded directly in Python, without Hydra, through [`BEVPredFormerModel`](./bevpredformer/hub.py) (`PyTorchModelHubMixin`). The repo's `config.json` stores the network configuration, the BEV grid, the image pre-processing and the post-processing parameters of the checkpoint:
+
+```python
+from bevpredformer.hub import BEVPredFormerModel
+
+model = BEVPredFormerModel.from_pretrained("miguelag99/BEVPredFormer-scale05").cuda().eval()
+out = model(imgs, rots, trans, intrins, bev_aug, egoTin_to_seq, future_egomotion=future_egomotion)
+```
+
+The network uses the custom CUDA operators of this repository, so it must run inside its environment (see [Installation and Usage](#2-installation-and-usage)). The Hub repos are exported from the release checkpoints with [scripts/export_to_hub.py](./scripts/export_to_hub.py).
 
 ## Citation
 Please, consider citing this work with:

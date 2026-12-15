@@ -119,9 +119,26 @@ def get_ckpt_from_path(ckpt_path: Optional[str]):
     if ckpt_path is None:
         return None
 
+    # Hugging Face Hub weights (bevpredformer.hub.BEVPredFormerModel):
+    # hf://<repo_id>[@<revision>]. Their keys are the `net.*` keys of the Lightning checkpoints.
+    if ckpt_path.startswith("hf://"):
+        from huggingface_hub import hf_hub_download
+        from safetensors.torch import load_file
+
+        repo_id, _, revision = ckpt_path[len("hf://"):].partition("@")
+        weights = hf_hub_download(repo_id, "model.safetensors", revision=revision or None)
+        log.info(f"Loading Hugging Face Hub weights <{repo_id}> from {weights}")
+        return {"state_dict": load_file(weights)}
+
     # Convert relative ckpt path to absolute path if necessary
     if ckpt_path and not os.path.isabs(ckpt_path):
         ckpt_path = os.path.join(get_original_cwd(), ckpt_path)
+
+    # Local Hub export (model.safetensors of a BEVPredFormerModel.save_pretrained folder).
+    if ckpt_path.endswith(".safetensors"):
+        from safetensors.torch import load_file
+
+        return {"state_dict": load_file(ckpt_path)}
 
     # State Dict.
     ckpt = torch.load(ckpt_path, weights_only=False)
