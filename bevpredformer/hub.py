@@ -20,6 +20,7 @@ The model needs the repo environment (custom CUDA ops: MultiScaleDeformableAtten
 and spconv), see the README.
 """
 
+import re
 from typing import Any, Dict, Optional
 
 import hydra
@@ -29,6 +30,54 @@ from torch import nn
 
 REPO_URL = "https://github.com/miguelag99/BEVPredFormer"
 PAPER_URL = "https://arxiv.org/abs/2604.02930"
+
+# config.json comes from the Hub repo, so it is untrusted: hydra.utils.instantiate would
+# import and call whatever `_target_` names. Only these classes can be built from it.
+# Before adding one, check that its constructor does not evaluate, import or unpickle
+# anything taken from its arguments.
+ALLOWED_TARGETS = frozenset(
+    {
+        "bevpredformer.models.autoencoder.SparseUNet",
+        "bevpredformer.models.heads.MultiPyramidHead",
+        "bevpredformer.models.img_encoder.AGPNeck",
+        "bevpredformer.models.img_encoder.EfficientVit",
+        "bevpredformer.models.img_encoder.neck.AlignRes",
+        "bevpredformer.models.img_encoder.neck.PrepareChannel",
+        "bevpredformer.models.layers.Latent2DQueryGenerator",
+        "bevpredformer.models.predictor.BEVPredFormerPredictor",
+        "bevpredformer.models.projector.BevFormerProjector",
+        "bevpredformer.models.segmentor.BEVPredFormerSegmentor",
+        "bevpredformer.models.temporal.DiffGuidedPredFormerTemporal",
+        "bevpredformer.models.view_transform.attention.DefAttnVT",
+    }
+)
+
+# Network configs only hold plain names (modes, model versions...). This leaves out
+# OmegaConf interpolations (${...}), paths, URLs and timm's hf-hub:/local-dir: sources.
+_PLAIN_NAME = re.compile(r"[\w.\-]*")
+
+
+def _check_net_config(obj: Any, where: str = "net") -> None:
+    """Raise ValueError if a network config could run anything but ALLOWED_TARGETS."""
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if k == "_target_":
+                if not isinstance(v, str) or v not in ALLOWED_TARGETS:
+                    raise ValueError(
+                        f"{where}._target_ is not an allowed BEVPredFormer class: {v!r}"
+                    )
+            elif not isinstance(k, str) or k.startswith("_"):
+                raise ValueError(f"{where} has a key that is not allowed: {k!r}")
+            else:
+                _check_net_config(v, f"{where}.{k}")
+    elif isinstance(obj, (list, tuple)):
+        for i, v in enumerate(obj):
+            _check_net_config(v, f"{where}[{i}]")
+    elif isinstance(obj, str):
+        if not _PLAIN_NAME.fullmatch(obj):
+            raise ValueError(f"{where} is not a plain name: {obj!r}")
+    elif obj is not None and not isinstance(obj, (bool, int, float)):
+        raise ValueError(f"{where} has an unsupported type: {type(obj).__name__}")
 
 
 class BEVPredFormerModel(
@@ -51,6 +100,7 @@ class BEVPredFormerModel(
 
     Args:
         net: resolved Hydra config of the network (cfg.model.net, with `_target_`).
+            Every `_target_` must be in ALLOWED_TARGETS; ValueError otherwise.
         grid: BEV grid of the data config (xbound, ybound, zbound, dbound).
         img_params: image pre-processing of the data config (final_dim, scale,
             crop_up_pct, cams...): the checkpoints differ in input resolution.
@@ -68,6 +118,9 @@ class BEVPredFormerModel(
         postproc_kwargs: Optional[Dict[str, Any]] = None,
     ):
         super().__init__()
+        if not isinstance(net, dict) or "_target_" not in net:
+            raise ValueError("net must be a dict with a `_target_`")
+        _check_net_config(net)
         self.net = hydra.utils.instantiate(net)
         self.grid = grid or {}
         self.img_params = img_params or {}

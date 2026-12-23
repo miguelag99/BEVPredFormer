@@ -4,6 +4,8 @@ from torch import nn
 from bevpredformer.models.layers import CADefnAttn, SADefnAttn
 from bevpredformer.utils.debug import debug_hook
 
+SA_LAYERS = {"SADefnAttn": SADefnAttn}
+
 
 class DefAttnVT(nn.Module):
     def __init__(
@@ -20,9 +22,11 @@ class DefAttnVT(nn.Module):
 
         self.n_layers = n_layers
 
+        if sa_mode not in SA_LAYERS:
+            raise ValueError(f"Invalid sa_mode {sa_mode!r}, expected one of {list(SA_LAYERS)}")
         self.sa_mode = sa_mode
         self.sa_layers = nn.ModuleList(
-            [eval(sa_mode)(**sa_defattn_kwargs) for _ in range(n_layers)]
+            [SA_LAYERS[sa_mode](**sa_defattn_kwargs) for _ in range(n_layers)]
         )
         self.sa_norm_layers = nn.ModuleList(
             [nn.LayerNorm(query_c) for _ in range(n_layers)]

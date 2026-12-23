@@ -77,16 +77,17 @@ class PredFormerTemporalProjector(nn.Module):
 
         # Attnt layers
         # Dynamically instantiate the appropriate attention layer based on attn_type
-        assert attn_type in [
-            "BinTS",
-            "BinST",
-            "TripletTST",
-            "TripletSTS",
-            "QuadTSST",
-            "QuadSTTS",
-        ], "Invalid attention type"
-        
-        layer_class = eval(f"PredFormerLayer{attn_type}")
+        layer_classes = {
+            "BinTS": PredFormerLayerBinTS,
+            "BinST": PredFormerLayerBinST,
+            "TripletTST": PredFormerLayerTripletTST,
+            "TripletSTS": PredFormerLayerTripletSTS,
+            "QuadTSST": PredFormerLayerQuadTSST,
+            "QuadSTTS": PredFormerLayerQuadSTTS,
+        }
+        if attn_type not in layer_classes:
+            raise ValueError(f"Invalid attention type {attn_type!r}")
+        layer_class = layer_classes[attn_type]
         self.blocks = nn.ModuleList(
             [
                 layer_class(
