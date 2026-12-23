@@ -6,6 +6,10 @@
     network from the `config.json` of the Hub repo, without Hydra.
   - `ckpt.path` accepts `hf://<repo_id>[@<revision>]` and local `.safetensors` files.
   - Added `scripts/export_to_hub.py` to export, verify and upload the checkpoints.
+  - Security: `BEVPredFormerModel.from_pretrained` only builds an allow-list of BEVPredFormer classes from
+    the repo's `config.json`, and `sa_mode` / `attn_type` are no longer evaluated. Before, an untrusted Hub
+    repo could run arbitrary code when loaded. Only installs from `main` were affected, no tagged release.
+    Same issue as in TGRIP ([GHSA-wm87-3r8r-2fjp](https://github.com/miguelag99/TGRIP/security/advisories/GHSA-wm87-3r8r-2fjp)).
 - **v2.0.0** (09-2026)
   - Upgrade to PyTorch 2.8 + CUDA 12.9, Lightning 2.5 and torchmetrics 1.8 (codebase synced with TGRIP).
   - Environment managed with uv (`pyproject.toml` + `uv.lock`); Docker image based on CUDA 12.9 / Ubuntu 24.04.
